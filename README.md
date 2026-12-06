@@ -138,6 +138,7 @@ Ensure that the model is saved in the format expected by the prediction pipeline
 ## 4. Running Inference
 
 Inference requires a separate, lightweight dependency environment.
+This involves just running the web application without worrying about model details. 
 
 Instead of installing all the training dependencies, install the packages from `docker_requirements.txt`:
 
@@ -147,7 +148,7 @@ pip install -r docker_requirements.txt
 
 This requirements file is intended for running the prediction application without installing the complete model-training stack.
 
-Make sure the trained model is available in:
+Make sure the trained model is available in If not execute the app.py and the first segmentation execution will automatically download artifacts of latest model trained by me:
 
 ```text
 cached_model/
@@ -159,13 +160,13 @@ Open `app.py`.
 
 Locate the Flask application startup section at the bottom of the file.
 
-Comment out the existing port 80 configuration and uncomment the next local development configuration.
+Comment out the line 86 existing port 80 configuration and uncomment the next local development configuration.
 
 It should look like this:
 
 ```python
-# app.run(host='0.0.0.0', debug=True, port=80)
-app.run(host='127.0.0.1', debug=True, port=5000)
+#app.run(host="0.0.0.0",debug=True,port= 80) # For azure 
+app.run(host='0.0.0.0',debug=True) # for local
 ```
 
 Save the file.
@@ -183,6 +184,7 @@ http://127.0.0.1:5000
 ```
 
 Upload an agricultural image to perform crop and weed segmentation.
+The data set used can be downloaded from here https://www.kaggle.com/datasets/raghavan017/potato-weeds-dataset
 
 ## 5. Important Notes
 
@@ -207,4 +209,3 @@ Upload an agricultural image to perform crop and weed segmentation.
 
 ---
 
-**Happy Segmenting!**
