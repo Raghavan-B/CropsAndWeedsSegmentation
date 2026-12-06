@@ -115,7 +115,7 @@ pip install -r requirements.txt
 
 ### Model Architecture
 
-The model architecture and its supporting utilities can be found in the `utils/` directory.
+The model architecture can be found in the `src/cropsAndWeedsSegmentation/utils/model_class_utils.py` file.
 
 Explore the relevant architecture implementation and training scripts before starting the training process.
 
