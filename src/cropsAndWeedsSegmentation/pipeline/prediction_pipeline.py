@@ -18,7 +18,7 @@ class PredictionPipeline:
     def save_model_from_mlflow(self):
         if not os.path.exists(self.model_file):
             model = mlflow.pytorch.load_model(self.model_name, map_location = torch.device('cpu'))
-            mlflow.pytorch.save_model(model, self.model_path)
+            mlflow.pytorch.save_model(model, self.model_path, serialization_format='pickle')
             print("Model is saved")
         else:
             print('model already exists')
